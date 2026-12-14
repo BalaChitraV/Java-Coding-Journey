@@ -1,0 +1,146 @@
+DAY 1(7.12.26)
+*************
+
+
+ex 1-swaping three numbers
+--------------------------
+#include <stdio.h>
+
+int main()
+{
+    int a,b,c;
+    printf("enter values for a ,b,c : ");
+    scanf("%d%d%d",&a,&b,&c);
+    a=b;
+    b=c-a;
+    c=a+b;
+    
+    printf("after swaping : %d %d %d",a,b,c);
+    return 0;
+}
+
+_____________________________________________________________________________________________________________
+
+ex-2-swaping two numbers
+-------------------
+#include <stdio.h>
+
+int main()
+{
+    int a,b;
+    printf("enter values for a ,b : ");
+    scanf("%d%d",&a,&b);
+    a=a+b;
+    b=a-b;
+    a=a-b;
+    
+    printf("after swaping : %d %d ",a,b);
+    return 0;
+}
+
+_________________________________________________________________________________________________________
+
+1.add two integer in leetcode(2235)
+---------------------------------
+
+class Solution {
+    public int sum(int num1, int num2) {
+        return num1+num2;
+        
+    }
+}
+__________________________________________________________________________________________________________
+
+ex-3(operators)
+---------------
+class Main {
+    public static void main(String[] args) 
+    {
+        int a=5;
+        int b;
+        System.out.println("a is: "+a);
+        b=a++;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        b=++a;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        b=a--;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        b=--a;
+        System.out.println("a is:"+a);
+        System.out.println("b is:"+b);
+        
+    }
+}
+
+_________________________________________________________________________________________________
+
+ex -4-(area)
+----------
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String[]args)
+        {
+            Scanner sc=new Scanner(System.in);
+            System.out.println("enter radius: ");
+            int r=sc.nextInt();
+            float pi=3.144f;
+            float area=pi*r*r;
+            System.out.println("area is:"+area);
+        }
+    }
+_________________________________________________________________________________________________
+
+
+2.leetcode temperature(2469)
+--------------------------
+class Solution {
+    public double[] convertTemperature(double celsius) {
+        double Kelvin = celsius+273.15;
+        double Fahrenheit=celsius*1.80+32.00;
+        return new double[]{Kelvin,Fahrenheit};
+    }
+}
+
+___________________________________________________________________________________________________________________
+
+bitwise example 5
+---------------
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String[]args)
+        {
+            int a=60;/*0011 1100*/
+            int b=13;/*0000 1101*/
+            int c;
+            c=a&b;
+            System.out.println("ans is : "+c);
+            c=a|b;
+            System.out.println("ans is : "+c);
+            c=a^b;
+            System.out.println("ans is : "+c);
+            c=~a;
+            System.out.println("ans is : "+c);
+        
+            
+        }
+ }
+
+
+________________________________________________________________________________________________
+
+3.leetcode power of two number (231)
+------------------------------------
+
+
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        return n>0 && (n&(n-1))==0;
+    }
+}
+#########################################################################################################################
+
