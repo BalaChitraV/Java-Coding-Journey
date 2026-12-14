@@ -1,0 +1,512 @@
+DAY -6(12.12.26)
+####################
+
+31.LEETCODE-1108(defanging an ip address)
+--------------------------------------------
+
+class Solution {
+    public String defangIPaddr(String address) {
+        return address.replace(".","[.]");
+
+    }
+}
+
+__________________________________________________________
+ 
+ex: wrapper class
+----------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("enter a : ");
+        String a=sc.next();
+
+         System.out.println("enter b : ");
+        String b=sc.next();
+
+        int Ans=Integer.parseInt(a)+Integer.parseInt(b);
+        System.out.println("Answer is: "+Ans);
+    }
+}
+
+output:
+
+enter a : 
+10
+enter b : 
+5
+Answer is: 15
+_________________________________________________________________
+
+32.LEETCODE-443(string compression)
+------------------------------------
+
+class Solution {
+    public int compress(char[] chars) {
+        int i=0;
+        int idx=0;
+        while(i<chars.length)
+        {
+            char ch=chars[i];
+            int cnt=0;
+            while(i<chars.length && chars[i]==ch)
+            {
+                cnt++;
+                i++;
+            }
+            chars[idx++]=ch;
+            if(cnt>1)
+            {
+                String s=String.valueOf(cnt);
+                for( int j=0;j<s.length();j++)
+            {
+            chars[idx++]=s.charAt(j);
+             }
+             }
+         }
+return idx;
+    }
+}
+
+____________________________________________________________________
+
+  ex: another wrapper class
+-------------------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println(Integer.sum(10,20));
+          System.out.println(Integer.max(10,20));
+          System.out.println(Integer.min(10,20));
+    }
+}
+
+output: 
+
+30
+20
+10
+_____________________________________________________________________
+
+
+ex: 2d dense array matrix:
+------------------------------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+      int arr[][]={{1*1,1*2,1*3},{2*1,2*2,2*3},
+                   { 3*1,3*2,3*3},{4*1,4*2,4*3}};
+        System.out.println(arr[1][2]);
+    
+    }
+}
+
+output: 
+6
+_____________________________________________________________________
+
+ex: 3d dense array matrix:
+-------------------------------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+      int arr[][][]={{{1*1,1*2,1*3},{2*1,2*2,2*3},
+                   { 3*1,3*2,3*3},{4*1,4*2,4*3}},{{5*1,5*2,5*3},{6*1,6*2,6*3},{7*1,7*2,7*3},{8*1,8*2,8*3}}};
+        System.out.println(arr[1][1][1]);
+    
+    }
+}
+
+output: 
+12
+___________________________________________________________________________
+
+ex: auto boxing
+------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        System.out.println("auto boxing: ");
+        int i=20;
+        Integer i1=new Integer(i);
+        System.out.println(i1);
+
+        float f=12.50f;
+        Float f1=new Float(f);
+        System.out.println(f1);
+        
+       char c='N';
+        Character c1=new Character(c);
+        System.out.println(c1);
+    
+    }
+}
+
+output:
+
+                     ^
+3 warnings
+auto boxing: 
+20
+12.5
+N
+
+___________________________________________________________________________
+
+ex: constructor(float and double)
+----------------------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+  int i=0;
+        long l=0L;
+        float f=0.0f;
+        double d=0.0D;
+        System.out.println("narrowing");
+        Float f1=new Float("23.50");
+        i= f1.intValue();
+        System.out.println(i);
+
+        Double d1=new Double("23.501234");
+        l= d1.longValue();
+        System.out.println(l);
+    
+    }
+}
+
+output:
+
+2 warning
+narrowing
+23
+23
+__________________________________________________________________
+
+
+33.LEETCODE_66(plus one)
+-------------------------
+
+class Solution {
+    public int[] plusOne(int[] digits) {
+        for(int i=digits.length-1;i>=0;i--)
+        {
+            if(digits[i]<9)
+            {
+                digits[i]++;
+                return  digits;
+            }
+            digits[i]=0;
+        }
+        int res[]=new int[digits.length+1];
+        res[0]=1;
+        return res;
+    }
+}
+________________________________________________________________
+
+ exception handling: 
+========================
+types of error:
+--------------
+
+1.compile:  
+           1. Missing semicolon.
+           2. Missing brackets in classes or methods.
+           3. Missing double quotes in strings.
+           4. Use of undeclared variables.
+           5. Incompatible types in assignments/initialization.
+           6. Bad reference to objects.
+           7. Use of = in place of ==operator.
+           8. An attempt to access a nonexisting file(FileNotFoundException).
+ 
+2.run time: 
+      *Sometimes a program may compile successfully creating the .clas file but may not run properly.
+      *Such programs may produce wrong results due to wrong logic. 
+      1. Dividing by zero(ArithmeticException).
+      2. Accessing an element that is out of bounds of an array   (ArrayIndexOutOfBoundsException).
+      3. Trying to store a value an array of an incompatible class or type(ArrayStoreException).
+      4. Passing a parameter that is not a valid range or value for a method.
+      5. Converting invalid string to a number.*/
+
+3. logical:
+        age>120
+        average>100 
+_______________________________________________________________________
+
+ex: exception
+--------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("enter no: ");
+        int a=sc.nextInt();
+        try
+            {
+        int  c=a/0;
+         System.out.println("Ans1: "+c);
+           }
+    catch(Exception ex)
+            {
+                System.out.println(ex.getMessage());//information
+                int c=a/2;
+                  System.out.println("Ans2: "+c);
+            }
+         System.out.println("Hello... ");
+        
+    }
+}
+
+output:
+
+enter no: 10
+/ by zero
+Ans2: 5
+Hello... 
+_____________________________________________________________________________
+
+ex:  exception valid invalid(output wrong)
+----------------------------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        int invalid=0,valid=0,num;
+        for(int i=0;i<args.length;i++)
+            {
+                try
+                    {
+                        num=Integer.parseInt(args[i]);
+                        valid++;
+                    }
+                catch(Exception ex)
+                    {
+                        invalid++;
+                        continue;
+                        
+                    }
+            }
+         System.out.println(" valid  number : "+valid);
+        System .out.println("in valid numbers: "+invalid);
+        
+    }
+}
+____________________________________________________________________________
+
+ex: exception errors
+---------------------
+
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[])
+{         
+try
+{
+int a=10;
+int b=2;
+int c=a/b;
+System.out.println("c is : " + c);
+} 
+catch(ArithmeticException ex)
+{
+System.out.println("Divide by zeroooo error");
+}
+finally
+    {
+System.out.println("After Catch Block");
+}
+
+}  
+ }
+
+ouput:
+
+c is : 5
+After Catch Block
+_______________________________________________________________________
+______________________________________________________________________
+
+finally rules
+=================
+=================
+
+If method returns a value and also has try, catch and finally blocks in it, then following two rules need to follow.
+1) If finally block returns a value then try and catch blocks may or may not return a value.
+
+2) If finally block does not return a value then both try and catch blocks must return a value.
+
+-> If try-catch-finally blocks are returning a value according to above rules, then you should not keep any statements after finally block. Because they become unreachable and in Java.
+
+-> finally block overrides any return values from try and catch blocks.
+
+_____________________________________________________________________________
+___________________________________________________________________________
+
+ex: user defined exception:
+--------------------------
+class Main {
+    public static void main(String args[]) {
+        try {
+            int age = 125;
+            if (age >= 120) {
+                throw new NGPException("check vote age...");
+            } else {
+                System.out.println("Valid Age");
+            }
+        } catch (NGPException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+}
+
+class NGPException extends Exception {
+    public NGPException(String msg) {
+        super(msg);
+    }
+}
+
+output:
+
+check vote age..
+_____________________________________________________________________
+
+ex: ascii
+-------------
+
+class Main {
+    public static void main(String args[]) {
+    char c='A';
+        System.out.println(c-'0');
+        c='a';
+        System.out.println(c-'0');
+        c='1';
+        System.out.println(c-'0');
+        c='A';
+        System.out.println(c-'B');
+        c='a';
+        System.out.println(c-'C');
+    }}
+
+output:
+
+17
+49
+1
+-1
+30
+____________________________________________________________________________
+
+//string is a immutable class 
+//stringBuilder and StringBuffer are mutable class-(can insert,delete and append)
+_____________________________________________________________________
+
+34.leetcode(415)
+---------------
+
+import java.util.Scanner;
+    class Solution{
+    public String addStrings(String num1,String num2){
+        StringBuilder sb=new StringBuilder();
+        int i=num1.length()-1;
+        int j=num2.length()-1;
+        int c=0;
+        while(i>=0||j>=0||c>0)
+            {
+                int v1=i>=0?num1.charAt(i--)-'0':0;
+                 int v2=j>=0?num2.charAt(j--)-'0':0;
+                int sum=v1+v2+c;
+                sb.append(sum%10);
+                c=sum/10;
+            }
+        return sb.reverse().toString();
+    }
+}
+_________________________________________________________
+
+35.leetcode-67(add binary)
+--------------------------
+
+class Solution {
+    public String addBinary(String a, String b) {
+        StringBuilder result = new StringBuilder();
+
+        int i = a.length() - 1;
+        int j = b.length() - 1;
+        int carry = 0;
+
+        while (i >= 0 || j >= 0 || carry > 0) {
+            int sum = carry;
+
+            if (i >= 0) {
+                sum += a.charAt(i) - '0';
+                i--;
+            }
+
+            if (j >= 0) {
+                sum += b.charAt(j) - '0';
+                j--;
+            }
+
+            result.append(sum % 2);
+            carry = sum / 2;
+        }
+
+        return result.reverse().toString();
+    }
+}
+
+_________________________________________________________________________
+
+35.leetcode-268(missing number)
+------------------------------
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n = nums.length;
+        int sum = n * (n + 1) / 2;
+
+        for (int i = 0; i < nums.length; i++) {
+            sum = sum - nums[i];
+        }
+
+        return sum;
+    }
+}
+________________________________________________________________________
+
+36.leetcode-448(find all numbers disappeared in an array)
+--------------------------------------------------------
+
+import java.util.*;
+
+class Solution {
+    public List<Integer> findDisappearedNumbers(int[] nums) {
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int index = Math.abs(nums[i]) - 1;
+            nums[index] = -Math.abs(nums[index]);
+        }
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] > 0) {
+                result.add(i + 1);
+            }
+        }
+
+        return result;
+    }
+}
+_______________________________________________________________________________

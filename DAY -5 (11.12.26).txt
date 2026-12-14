@@ -1,0 +1,320 @@
+DAY 5 (11.12.26)
+#################
+
+
+ex:(related to 59 leetcode soldiers)(chakravyuha)
+------------------------------------------------
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("enter no: "); 
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c; //display matrix
+        for(int i=0;i<n;i++)
+            {
+                for(int j=0;j<n;j++)
+                    {
+                     System.out.print(matrix[i][j]+" "); 
+                    }
+                 System.out.println(); 
+            }
+    }
+}
+
+output: 
+
+enter no: 6
+0 0 0 0 0 0 
+0 0 0 0 0 0 
+0 0 0 0 0 0 
+0 0 0 0 0 0 
+0 0 0 0 0 0 
+0 0 0 0 0 0 
+______________________________________________________________
+
+ex: half matrix filled
+--------------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("enter no: "); 
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c,num=1; //display matrix
+        for(r=0;r<(n+1)/2;r++)
+            {
+                for(c=r;c<n-r;c++)
+                    {
+                        matrix[r][c]=num++;
+                    }
+            }
+        for(int i=0;i<n;i++)
+            {
+                for(int j=0;j<n;j++)
+                    {
+                     System.out.print(matrix[i][j]+" "); 
+                    }
+                 System.out.println(); 
+            }
+    }
+}
+
+output:
+
+enter no: 5
+1 2 3 4 5 
+0 6 7 8 0 
+0 0 9 0 0 
+0 0 0 0 0 
+0 0 0 0 0 
+
+__________________________________________________________
+
+ex: power point
+--------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.print("enter no: "); 
+        int n=sc.nextInt();
+        int matrix[][]=new int[n][n];
+        int r,c,num=1 ,pp=0; //display matrix
+        for(r=0;r<(n+1)/2;r++)
+            {
+                for(c=r;c<n-r;c++)//fill top rows
+                    {
+                        matrix[r][c]=num++;
+                    }
+                 for(c=r+1;c<n-r;c++)//fill last cols
+                    {
+                        matrix[c][n-r-1]=num++;
+                    }
+                for(c=n-r-2;c>=r;c--)//fill last rows
+                    {
+                        matrix[n-r-1][c]=num++;
+                    }
+                for(c=n-r-2;c>r;c--)//fill first cols
+                    {
+                        matrix[c][r]=num++;
+                    }
+            }
+        System.out.println("0,0");
+         for(int i=0;i<n;i++)
+            {
+                for(int j=0;j<n;j++)
+                    {
+                        if(matrix[i][j]%11==0)
+                        {
+                            pp++;
+                            System.out.println("("+i+","+j+")");
+                        }
+                    }
+            }
+                     System.out.println("total power point : " +pp); 
+                
+        for(int i=0;i<n;i++)
+            {
+                for(int j=0;j<n;j++)
+                    {
+                     System.out.print(matrix[i][j]+"\t"); 
+                    }
+                 System.out.println(); 
+            }
+    }
+}
+
+output:
+
+enter no: 7
+0,0
+(3,0)
+(3,4)
+(4,6)
+(5,5)
+total power point : 4
+1	2	3	4	5	6	7	
+24	25	26	27	28	29	8	
+23	40	41	42	43	30	9	
+22	39	48	49	44	31	10	
+21	38	47	46	45	32	11	
+20	37	36	35	34	33	12	
+19	18	17	16	15	14	13	
+
+________________________________________________________________
+
+ 27.LEETCODE-709(TO LOWER CASE)
+-----------------------------
+
+class Solution {
+    public String toLowerCase(String s) {
+        return s.toLowerCase();
+    }
+}
+
+_________________________________________________
+
+28.LEETCODE-344(REVERSE STRING)
+--------------------------------
+
+class Solution {
+    public void reverseString(char[] s) {
+        int left=0;
+        int right=s.length-1;
+        while(left<right)
+        {
+            char temp=s[left];
+            s[left]=s[right];
+            s[right] = temp;
+            left++;
+            right--;
+
+        }
+    }
+}
+____________________________________________________________
+
+
+
+ex: name list string
+------------------------
+
+import java.util.Scanner;
+class Main
+    {
+        public static void main(String args[]){
+            Scanner sc=new Scanner(System.in);
+        System.out.print("enter no: ");
+            int no=sc.nextInt();
+            String NameList[]=new String[no];
+            for( int i=0;i<no;i++)
+                {
+                System.out.print("enter name"+(i+1)+ ":");
+                    NameList[i]=sc.next();
+                
+                }
+            for( int i=0;i<no;i++)
+                {
+                System.out.println(" name"+(i+1)+ ":" +NameList[i]);
+                }
+            
+    }
+    }
+
+output:
+
+enter no: 3
+enter name1:bala
+enter name2:chitra
+enter name3:v
+ name1:bala
+ name2:chitra
+ name3:v
+
+____________________________________________________________
+
+
+
+29.LEETCODE -58(LENGTH OF LAST WORD)
+-----------------------------------
+class Solution {
+    public int lengthOfLastWord(String s) {
+        int i=s.length()-1;
+        int cnt=0;
+        while(i>=0 && s.charAt(i)==' ')
+        i--;
+        while(i>=0 && s.charAt(i)!=' ')
+        {
+            cnt++;
+            i--;
+        }
+        return cnt;
+    }
+}
+___________________________________________________________________
+30.LEETCODE-151(REVERSE WORDS IN A STRING)
+--------------------------------------------
+
+class Solution {
+    public String reverseWords(String s) {
+        String[] wds=s.trim().split("\\s+");
+        String ans="";
+        for(int i=wds.length-1;i>=0;i--)
+        {
+            ans=ans+wds[i];
+            if(i!=0)
+            ans=ans+" ";
+        }
+        return ans;
+    }
+}
+_________________________________________________________
+
+ex: string basic methods
+---------------------------
+
+import java.util.Scanner; 
+class Main
+{
+public static void main(String args[])// Step 1
+{  
+Scanner sc=new Scanner(System.in);   
+String ename="  Vijaya Nagarajan ";
+String company="Zoho";
+String email="vijaya@zoho.com";
+String password="Java@123";
+String msg="Welcome to Zoho Corporation";
+String fileName="Resume.pdf";
+    System.out.println("Length of name:"+ename.length());
+    System.out.println("Length of name:"+ename.trim().length());
+ ename =ename.trim();
+    System.out.println("Last char of name:"+ename.charAt(ename.length()-1));
+     System.out.println("Substring 1:"+email.substring(7));
+     System.out.println("Substring 2:"+email.substring(7,11));
+     System.out.println("Substring 3:"+email.substring(7,email.length()));
+    System.out.println("Starts With?"+msg.startsWith("We"));
+     System.out.println("Ends With?"+fileName.endsWith("pdf"));
+     System.out.println( password=="Java@123");
+     System.out.println( password.equals("Java@123"));
+    System.out.println( password.equals("java@123"));
+    System.out.println( password.equalsIgnoreCase("java@123"));
+    System.out.println(email.replace("zoho","gmail"));
+    String ipaddress="120.01.01.155";
+    System.out.println(ipaddress.replace(".","-"));
+   
+     System.out.println(email.indexOf("@"));
+    System.out.println(msg.lastIndexOf("o"));
+    System.out.println(company.concat(" Pvt Ltd"));
+    
+}
+}  
+
+output:
+
+Length of name:19
+Length of name:16
+Last char of name:n
+Substring 1:zoho.com
+Substring 2:zoho
+Substring 3:zoho.com
+Starts With?true
+Ends With?true
+true
+true
+false
+true
+vijaya@gmail.com
+120-01-01-155
+6
+25
+Zoho Pvt Ltd
+
+
+_____________________________________________________________
