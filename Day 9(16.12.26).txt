@@ -1,0 +1,664 @@
+Day 9(16.12.26)
+###############
+
+https://tinyurl.com/lmansys
+
+710725106010
+Ngp@2026
+________________________________
+ex: linked Hashset
+-----------------
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        LinkedHashSet<String>name=new LinkedHashSet<>();
+        name.add("arun");
+        name.add("bala");
+        name.add("Charan");
+        name.add("arun");
+        name.add("david");
+        System.out.println(name);
+        for(String s:name)
+            System.out.print(s+" ");
+    }
+}
+
+output:
+
+[arun, bala, Charan, david]
+arun bala Charan david
+
+__________________________________________________________________________________________
+ex: reference variable
+-------------------------
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Emp e=new Emp();
+        System.out.println(e);
+        Emp e1=new Emp();
+        System.out.println(e1);
+    }
+}
+class Emp
+    {
+ 
+    }
+
+output:
+
+Emp@2a139a55
+Emp@15db9742
+
+_________________________________________________________________________________________
+
+ex:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        System.out.println(new Emp().empno);
+        System.out.println(new Emp().ename);
+    }
+}
+class Emp
+    {
+        int empno=1001;
+        String ename="xyz";
+    }
+output:
+1001
+xyz
+______________________________________________________________________________________
+
+ex:
+
+import java.util.*;
+
+class Main
+{
+public static void main(String args[])
+{
+Emp e = new Emp();
+System.out.println(e);
+System.out.println(e.empno);
+System.out.println(e.ename);
+System.out.println(e);
+System.out.println(new Emp().empno);
+System.out.println(new Emp().ename);
+System.out.println(new Emp());
+System.out.println(new Emp());
+}
+}
+class Emp
+{
+int empno=1001;
+String ename="XYZ";
+}
+
+output:
+
+Emp@12405818
+1001
+XYZ
+Emp@12405818
+1001
+XYZ
+Emp@314c508a
+Emp@10b48321
+
+___________________________________________________________________________________
+
+ex:
+
+import java.util.*;
+
+class Main
+{
+public static void main(String args[])
+{
+Emp e = new Emp();
+    e=new Emp(1001,"ABC");
+    e.display();
+}
+}
+class Emp
+{
+int empno;
+String ename;
+    public Emp()
+    {
+        System.out.println("from default constructor");
+    }
+    public Emp(int empno,String ename)
+    {
+        this.empno=empno;
+        this.ename=ename;
+    }
+    void display()
+    {
+      System.out.println(empno);
+      System.out.println(ename);
+    }
+}
+
+output:
+
+from default constructor
+1001
+ABC
+___________________________________________________________________________________________________
+
+ex:
+
+import java.util.*;
+
+class Main
+{
+    static int i=100;
+    static void meth()
+    {
+        System.out.println("i is : "+i);
+    }
+    static
+    {
+         System.out.println("static block");
+    }
+public static void main(String args[])
+{
+meth();
+}
+}
+
+
+output:
+
+static block
+i is : 100
+______________________________________________________________________________________________________________
+
+ex:
+
+import java.util.*;
+
+class Main
+{
+   static  int i;
+   ^^^^^^
+public  static void main(String args[]){
+ 
+    System.out.println("default i value: "+ i);
+}
+}
+
+output:
+default i value: 0
+_____________________________________________________________________________________________________
+ex:
+
+
+import java.util.*;
+class Main
+{ public static void main(String args[]) // predefined static method
+{ Emp e=new Emp();
+} }
+class Emp
+{
+public Emp()
+{
+this (1001,"ABC");
+System.out.println("From default constructor");
+}
+public Emp(int eno, String ename)
+{
+this (200000);
+System.out.println("Emp No: " + eno); System.out.println("Emp Name: " + ename);
+}
+public Emp(int sal)
+    {
+        System.out.println("Salary: " + sal);
+    }
+
+}
+
+
+
+
+output:
+
+Salary: 200000
+Emp No: 1001
+Emp Name: ABC
+From default constructor
+_________________________________________________________________________________________________________
+
+ex: ATM:
+-----------
+
+import java.util.*;
+class AtmConstructor
+{
+static ATM d;
+static int n,P=0;
+
+static void options()
+{
+System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+Scanner sc=new Scanner(System.in);
+n=sc.nextInt();
+
+if(n==1)
+{
+System.out.print("\nEnter Amount to Deposit  :  ");
+P=sc.nextInt();
+d=new ATM(P,'D');
+options();
+}
+else if(n==2)
+{
+System.out.print("\nEnter Amount to Withdraw : ");
+P=sc.nextInt();
+d=new ATM(P,'W');
+options();
+}
+
+else if(n==3)
+{
+d=new ATM('B');
+options();
+}
+
+else if(n==4)
+{
+System.exit(0);
+}
+}
+
+public static void main(String args[])
+{
+ATM d;
+Scanner sc=new Scanner(System.in);
+
+d=new ATM();
+
+System.out.print("\nEnter Principle Amount  : ");
+P=sc.nextInt();
+d=new ATM(P);
+
+options();
+}
+}
+
+class ATM
+{
+static int p;
+public ATM()
+{
+System.out.print("Welcome Ur Name .... ");
+}
+
+public ATM(int p)
+{
+ this.p=p;
+}
+
+
+public ATM(int Amt,char T)
+{
+if(T=='W')
+{
+    if(p>=Amt)
+    {
+this.p=this.p-Amt;
+System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+    }
+      else
+    {
+       System.out.println(" insuffient balance");
+    }
+}
+else if(T=='D')
+{
+this.p=this.p+Amt;
+System.out.println("You have Deposited: " + Amt + " Rs/-");
+}
+ 
+}
+public ATM(char T)
+{
+System.out.println("Balance Amount is : " + this.p);
+}
+}
+
+
+output:
+
+Enter Amount to Deposit  :  1000
+You have Deposited: 1000 Rs/-
+
+	 Select One Option :
+	 1. Deposit
+	 2. Withdraw
+	 3. Balance
+	 4. Quit
+3
+Balance Amount is : 1500
+
+	 Select One Option :
+	 1. Deposit
+	 2. Withdraw
+	 3. Balance
+	 4. Quit
+2
+
+Enter Amount to Withdraw : 2000
+ insuffient balance
+
+	 Select One Option :
+	 1. Deposit
+	 2. Withdraw
+	 3. Balance
+	 4. Quit
+3
+Balance Amount is : 1500
+
+	 Select One Option :
+	 1. Deposit
+	 2. Withdraw
+	 3. Balance
+	 4. Quit
+4
+
+
+
+
+________________________________________________________________________
+
+
+ex:copy constructor:
+------------------------
+
+
+ublic class Main
+    {
+public static void main(String[] args)
+{
+Emp e1 = new Emp("ABC", 150000); e1.showData();
+Emp e2 = new Emp(e1);
+e2.showData();
+}
+}
+class Emp
+{
+String ename;
+int sal;
+public Emp(String ename, int sal) // two parameter co
+{
+this.ename = ename;
+this.sal = sal;
+}
+public Emp(Emp obj) // constr parameter
+{
+ename = "Mr. "+ obj.ename;
+sal = obj.sal + 5000;
+}
+void showData()
+{
+System.out.println("Emp Name: "+ename); System.out.println("Salary:"+sal);
+}
+}
+ 
+
+output:
+
+Emp Name: ABC
+Salary:150000
+Emp Name: Mr. ABC
+Salary:155000
+_____________________________________________________________________________________________
+
+54.leetcode-1352(product of last k numbers)
+-------------------------------------------
+
+
+class ProductOfNumbers {
+ArrayList<Integer>lst;
+    public ProductOfNumbers() {
+     lst=new ArrayList<>();
+     lst.add(1);
+    }
+ 
+    public void add(int num) {
+       if(num==0)
+       {
+        lst.clear();
+        lst.add(1);
+       }
+       else
+       {
+        int  last=lst.get(lst.size()-1);
+        lst.add(last*num);
+       }
+    }
+ 
+    public int getProduct(int k) {
+       int n=lst.size();
+       if(k>=n)
+       {
+        return 0;
+       }
+       return lst.get(n-1)/lst.get(n-k-1);
+    }
+}
+
+______________________________________________________________________________________________
+
+55. leetcode -3959(check good checker)
+------------------------------------------
+
+class Solution {
+    public boolean checkGoodInteger(int n) {
+        int digsum=0,sqsum=0;
+        while(n>0)
+        {
+            int dig=n%10;
+            digsum+=dig;
+            sqsum+=dig*dig;
+            n=n/10;
+        }
+        return sqsum-digsum>=50;
+    }
+}
+
+_______________________________________________________________________________________
+
+56.leetcode-13(roman to integer)
+----------------------------------
+
+class Solution {
+    public int romanToInt(String s) {
+      HashMap<Character,Integer>map=new HashMap<>();
+      map.put('I',1);
+      map.put('V',5);
+      map.put('X',10);
+      map.put('L',50);
+      map.put('C',100);
+      map.put('D',500);
+      map.put('M',1000);
+      int res=0;
+      for(int i=0;i<s.length();i++)
+      {
+        int curr=map.get(s.charAt(i));
+        if(i+1<s.length() && curr<map.get(s.charAt(i+1)))
+        {
+            res=res-curr;
+        }
+        else
+        {
+           res=res+curr;
+        }
+       }
+       return res;
+    }
+}
+
+_______________________________________________________________________________________--_
+
+57.leetcode-380(insert delete getrandom o(1))
+--------------------------------------------
+
+
+import java.util.*;
+
+class RandomizedSet {
+
+    ArrayList<Integer> list;
+    HashMap<Integer, Integer> map;
+    Random rand;
+
+    public RandomizedSet() {
+        list = new ArrayList<>();
+        map = new HashMap<>();
+        rand = new Random();
+    }
+
+    public boolean insert(int val) {
+        if (map.containsKey(val)) {
+            return false;
+        }
+
+        list.add(val);
+        map.put(val, list.size() - 1);
+
+        return true;
+    }
+
+    public boolean remove(int val) {
+        if (!map.containsKey(val)) {
+            return false;
+        }
+
+        int index = map.get(val);
+        int last = list.get(list.size() - 1);
+
+        list.set(index, last);
+        map.put(last, index);
+
+        list.remove(list.size() - 1);
+        map.remove(val);
+
+        return true;
+    }
+
+    public int getRandom() {
+        int index = rand.nextInt(list.size());
+        return list.get(index);
+    }
+}
+________________________________________________________________________________________
+58.leecode-381(insert delete get random o(1)-duplicate allowed)
+------------------------------------------------------------------
+
+
+import java.util.*;
+
+class RandomizedCollection {
+
+    ArrayList<Integer> list;
+    HashMap<Integer, HashSet<Integer>> map;
+    Random rand;
+
+    public RandomizedCollection() {
+        list = new ArrayList<>();
+        map = new HashMap<>();
+        rand = new Random();
+    }
+
+    public boolean insert(int val) {
+
+        boolean result = !map.containsKey(val);
+
+        if (!map.containsKey(val)) {
+            map.put(val, new HashSet<>());
+        }
+
+        map.get(val).add(list.size());
+        list.add(val);
+
+        return result;
+    }
+
+    public boolean remove(int val) {
+
+        if (!map.containsKey(val)) {
+            return false;
+        }
+
+        int index = map.get(val).iterator().next();
+
+        int lastIndex = list.size() - 1;
+        int last = list.get(lastIndex);
+
+        map.get(val).remove(index);
+
+        if (index != lastIndex) {
+
+            list.set(index, last);
+
+            map.get(last).remove(lastIndex);
+            map.get(last).add(index);
+        }
+
+        list.remove(lastIndex);
+
+        if (map.get(val).isEmpty()) {
+            map.remove(val);
+        }
+
+        return true;
+    }
+
+    public int getRandom() {
+
+        int index = rand.nextInt(list.size());
+
+        return list.get(index);
+    }
+}
+
+____________________________________________________________________________________________
+
+59.leetcode-6(zigzag conversion)
+---------------------------------
+
+class Solution {
+    public String convert(String s, int numRows) {
+     if(numRows==1||numRows>=s.length())return s;
+     StringBuilder[] rows=new StringBuilder[numRows];
+     for(int i=0;i<numRows;i++)
+     rows[i]=new StringBuilder();
+     int cur=0;
+     int dir=1;
+     for(int i=0;i<s.length();i++)
+     {
+        rows[cur].append(s.charAt(i));
+        if(cur==0) dir=1;
+        else if(cur==numRows-1) dir=-1;
+        cur=cur+dir;
+     } 
+     StringBuilder res=new StringBuilder();
+     for(int i=0;i<numRows;i++) res.append(rows[i]);
+     return res.toString();  
+    }
+}
+_______________________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
