@@ -1,0 +1,629 @@
+DAY 12(21.12.26)
+#################
+
+ex:method overloading
+-----------------------
+
+
+
+class Main {
+    public static void main(String[] args) {
+        Emp e=new Emp();
+        e.display();
+        e.display("ABC");
+        e.display(1001,200000);
+    }
+}
+class Emp
+    {
+        String name;
+        int sal,regno;
+        public void display()
+        {
+           System.out.println("from default function"); 
+        }
+        public void display(String name)
+        {
+            this.name=name;
+        }
+        public void display(int regno,int sal)
+        {
+            this.regno=regno;
+            this.sal=sal;
+            System.out.println("regno:"+this.regno);
+            System.out.println("name:"+this.name); 
+            System.out.println("salary:"+this.sal); 
+        }
+    }
+
+output:
+
+from default function
+regno:1001
+name:ABC
+salary:200000
+____________________________________________________________________________________________________
+
+ex:static function over loading
+---------------------------------
+
+
+class Main {
+    public static void main(String[] args) {
+        Emp.display();
+        Emp.display("XYZ");
+        Emp.display(1001,250000);
+    }
+}
+class Emp
+    {
+       static String name;
+        static int sal,regno;
+        static void display()
+        {
+           System.out.println("from default static function"); 
+        }
+        static void display(String name)
+        {
+            Emp.name=name;
+        }
+        static void display(int regno,int sal)
+        {
+            Emp.regno=regno;
+            Emp.sal=sal;
+            System.out.println("regno:"+regno);
+            System.out.println("name:"+name); 
+            System.out.println("salary:"+sal); 
+        }
+    }
+
+
+output:
+
+from default static function
+regno:1001
+name:XYZ
+salary:250000
+_________________________________________________________________________________________________
+
+ex: constructor overloading
+--------------------------
+
+
+class Main {
+    public static void main(String[] args) {
+       Emp e=new Emp();
+       e=new Emp("XYZ");
+       e=new Emp(1002,250000);
+    }
+}
+class Emp
+    {
+       String name;
+       int sal,regno;
+       public Emp()
+        {
+           System.out.println("from default constructor"); 
+        }
+        public Emp(String name)
+        {
+            this.name=name;
+             System.out.println("name:"+name); 
+        }
+        public Emp(int regno,int sal)
+        {
+            this.regno=regno;
+            this.sal=sal;
+            System.out.println("regno:"+regno);
+            System.out.println("salary:"+sal); 
+        }
+    }
+
+output:
+
+from default constructor
+name:XYZ
+regno:1002
+salary:250000
+
+
+___________________________________________________________________________________________________
+
+ex: over riding
+---------------
+
+class Main {
+    public static void main(String[] args) {
+       Manager m=new Manager();
+       m.Empname= "ABC";
+       m.Manname= "XYZ";
+        m.display();
+    }
+}
+class Emp
+    {
+       String Empname;
+       void display()
+        {
+           System.out.println("Employee Name : "+Empname); 
+        }
+    }
+      class Manager extends Emp
+          {
+              String Manname;
+              void display()
+              {
+            System.out.println("Employeee Name:"+Empname);
+            System.out.println("Manager Name:"+Manname); 
+        }
+    }
+
+
+output:
+
+Employeee Name:ABC
+Manager Name:XYZ
+
+______________________________________________________________________________________________
+
+ex: super method
+------------------
+
+
+class Main {
+    public static void main(String[] args) {
+       Manager m=new Manager();
+       m.Empname= "ABC";
+       m.Manname= "XYZ";
+        m.display();
+    }
+}
+class Emp
+    {
+       String Empname;
+       void display()
+        {
+           System.out.println("Employee Name : "+Empname); 
+        }
+    }
+      class Manager extends Emp
+          {
+              String Manname;
+              @Override
+              void display()
+              {
+           super.display();//calls parent class display()
+            System.out.println("Manager Name:"+Manname); 
+        }
+    }
+
+
+output:
+
+Employee Name : ABC
+Manager Name:XYZ
+
+________________________________________________________________________________________________
+
+ex:
+-------
+
+class Main {
+    public static void main(String[] args) {
+       Manager m=new Manager();
+    }
+}
+class Emp
+    {
+       public Emp()
+        {
+           System.out.println("from base class constructor"); 
+        }
+    }
+      class Manager extends Emp
+          {
+             public Manager()
+              {
+            System.out.println("sub class constructor"); 
+        }
+    }
+
+
+output:
+
+from base class constructor
+sub class construct
+_________________________________________________________________________________________________________
+
+ex:
+
+class Main {
+    public static void main(String[] args) {
+       Manager m=new Manager("ABC","XYZ");
+    }
+}
+class Emp
+    {
+        String name;
+       public Emp(String name)
+        {
+            this.name=name;
+        }
+    }
+      class Manager extends Emp
+          {
+              String mname;
+             public Manager(String ename,String mname)
+              {
+                  super(ename);
+                  this.mname=mname;
+            System.out.println("Emp Name: "+name); 
+                   System.out.println("Manager Name: "+mname); 
+        }
+    }
+
+
+output:
+
+Emp Name: ABC
+Manager Name: XYZ
+_______________________________________________________________________________________________
+
+ex:
+-----------
+
+class Main{
+    public static void main(String args[])
+    {
+        A a=new A();
+         B b=new B();
+         C c=new C();
+        if( a instanceof A)
+            System.out.println("a is instance of A");
+        if( b instanceof B)
+            System.out.println("b is instance of B");
+        if( c  instanceof C)
+            System.out.println("c is instance of C");
+        if(c  instanceof A)
+            System.out.println("c is instance of A");
+        if( a  instanceof C)
+        {
+            System.out.println("a is instance of C");
+        }
+        else
+        {
+           System.out.println("a can not be cast to C"); 
+        }
+        System.out.println();
+        
+    }
+}
+    class A{int i,j;}
+class B{int i,j;}
+class C extends A{int k;}
+
+
+output:
+
+a is instance of A
+b is instance of B
+c is instance of C
+c is instance of A
+a can not be cast to C
+______________________________________________________________________________________________
+
+ex: toString method
+--------------------
+
+
+
+class Main{
+    public static void main(String args[])
+    {
+       Test t=new Test();
+        System.out.println(t);
+    }
+}
+    class Test
+        {
+            public String toString()
+            {
+                String s="this is from test classes";
+                    return s;
+            }
+        }
+
+output:
+
+this is from test classes
+
+____________________________________________________________________________________________________
+
+ex:
+-------------
+
+
+class Main{
+    public static void main(String args[])
+    {
+       int arr1[]={10,20,30,40,50};
+               int arr2[]=arr1;
+               int arr3[]=arr2.clone();
+              System.out.println("Ref of arr1: "+arr1);
+          System.out.println("Ref of arr2: "+arr2);
+        System.out.println("Ref of arr3: "+arr3);
+      
+          System.out.println("");
+      for(int i1:arr1)
+        System.out.print(" "+i1);
+
+       System.out.println("");
+      for(int i2:arr2)
+        System.out.print(" "+i2);
+      
+       System.out.println("");
+      for(int i3:arr3)
+        System.out.print(" "+i3);
+            }
+        }
+
+
+output:
+
+Ref of arr1: [I@8e0379d
+Ref of arr2: [I@8e0379d
+Ref of arr3: [I@341b80b2
+
+ 10 20 30 40 50
+ 10 20 30 40 50
+ 10 20 30 40 50
+__________________________________________________________________________________________________
+
+ex: 
+-------------
+
+
+class Main{
+    public static void main(String args[])
+    {
+       int arr1[]={10,20,30,40,50};
+        
+       int hold[]={100,90,80,70,60,50,40,30,20,10};   
+       System.arraycopy(arr1,0,hold,0,arr1.length);
+      
+        System.out.println(" ");
+        for(int i:hold)
+             System.out.print(" "+i);
+            }
+        }
+
+output:
+
+ 
+ 10 20 30 40 50 50 40 30 20 10
+______________________________________________________________________________________________________
+
+ex:
+--------------
+
+
+class Main{
+    public static void main(String args[])
+    {
+       int arr1[]={10,20,30,40,50};
+        
+       int hold[]={100,90,80,70,60,50,40,30,20,10};   
+       System.arraycopy(arr1,0,hold,arr1.length,arr1.length);
+      
+        System.out.println(" ");
+        for(int i:hold)
+             System.out.print(" "+i);
+            }
+        }
+
+output:
+
+100 90 80 70 60 10 20 30 40 50
+_________________________________________________________________________________________________
+
+72.leetcode-38(count and say)
+---------------------------------
+
+
+class Solution {
+    public String countAndSay(int n) {
+        StringBuilder sb;
+        int cnt;
+       String res="1";
+       for(int i=2;i<=n;i++)
+       {
+        sb=new StringBuilder();
+         cnt=1;
+        for(int j=1;j<res.length();j++)
+        {
+            if(res.charAt(j)==res.charAt(j-1))
+            cnt++;
+            else
+            {
+            sb.append(cnt).append(res.charAt(j-1));
+            cnt=1;
+            }
+        }
+       
+       sb.append(cnt).append(res.charAt(res.length()-1));
+       res=sb.toString();
+    }
+    return res;
+    }
+}
+____________________________________________________________________________________________
+
+73.leetcode-41(first  missing positive)
+----------------------------------------
+
+class Solution {
+    public int firstMissingPositive(int[] nums) {
+        int n=nums.length;
+                for(int i=0;i<n;i++)
+        {
+            while(nums[i]>=1 && nums[i]<=n && nums[i]!=nums[nums[i]-1])
+            {
+                int c=nums[i]-1;
+                int temp=nums[i];
+                nums[i]=nums[c];
+                nums[c]=temp;
+
+            }
+        }
+        for(int i=0;i<n;i++)
+        {
+            if(nums[i]!=i+1)
+            {
+                return i+1;
+            }
+        }
+        return n+1;
+    }
+}
+______________________________________________________________________________________________
+74.leetcode-65(valid number)(pending)
+-------------------------------------
+class Solution {
+    public boolean isNumber(String s) {
+        return s.matches("[+-]?((\\d+(\\.\\d*)?)|(\\.\\d+))([eE][+-]?\\d+)?");
+    }
+}
+__________________________________________________________________________________________________
+75.leetcode-74(search for 2d matrix)
+---------------------------------------
+
+
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+       int rows=matrix.length;
+       int cols=matrix[0].length;
+       int low=0,high=rows*cols-1;
+       while(low<=high)
+       {
+        int mid=low+(high-low)/2;
+        int r=mid/cols,c=mid%cols;
+        if(matrix[r][c]==target) return true;
+        else if(matrix[r][c]<target) low=mid+1;
+        else high=mid-1;
+       } 
+       return false;
+    }
+}
+
+
+/ topic used -binary search dsa
+
+___________________________________________________________________________________________________
+
+76.leetcode-121( best time to buy and sell stock)
+----------------------------------------------------
+
+class Solution {
+    public int maxProfit(int[] prices) {
+        int minPrice=Integer.MAX_VALUE;
+        int maxProfit=0;
+        for(int i=0;i<prices.length;i++)
+        {
+            if(prices[i]<minPrice) minPrice=prices[i];
+            int profit=prices[i]-minPrice;
+            if(profit>maxProfit)maxProfit=profit;
+        }
+        return maxProfit;
+    }
+}
+_________________________________________________________________________________________ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
