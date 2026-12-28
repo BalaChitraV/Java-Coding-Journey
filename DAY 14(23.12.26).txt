@@ -315,10 +315,10 @@ catch(Exception e) {}
 ____________________________________________________________________________________________
 
 ********************************************************
-{no leetcode solved- project related thingd discussed} *
+{no leetcode solved- project related things discussed} *
 ********************************************************
 
-DAY 15 project
+
 
 
 
