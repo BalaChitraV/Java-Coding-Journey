@@ -1,0 +1,629 @@
+TripSync
+########
+
+BOOKING.JAVA(java file)
+_______________________
+
+public class Booking {
+
+    private final int bookingId;
+    private final Passenger passenger;
+    private final Travel travel;
+    private String status;
+
+    public Booking(int bookingId, Passenger passenger, Travel travel) {
+
+        this.bookingId = bookingId;
+        this.passenger = passenger;
+        this.travel = travel;
+        this.status = "CONFIRMED";
+    }
+
+    public int getBookingId() {
+        return bookingId;
+    }
+
+    public Passenger getPassenger() {
+        return passenger;
+    }
+
+    public Travel getTravel() {
+        return travel;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void display() {
+
+        System.out.println("Booking ID: " + bookingId);
+
+        passenger.display();
+        travel.display();
+
+        System.out.println("Booking Status: " + status);
+    }
+}
+
+
+BOOKING MANAGER(JAVA FILE)
+__________________________
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class BookingManager {
+
+    private final ArrayList<Passenger> passengers = new ArrayList<>();
+    private final ArrayList<Travel> travels = new ArrayList<>();
+    private final ArrayList<Booking> bookings = new ArrayList<>();
+
+    private final Scanner sc;
+
+    private int passengerId = 101;
+    private int travelId = 201;
+    private int bookingId = 301;
+
+    private Passenger currentPassenger;
+
+    public BookingManager(Scanner sc) {
+        this.sc = sc;
+    }
+
+    // REGISTER PASSENGER
+
+public void registerPassenger() {
+
+    System.out.print("Enter Name: ");
+    String name = sc.nextLine();
+
+    String phone;
+
+    while (true) {
+        System.out.print("Enter 10 Digit Phone Number: ");
+        phone = sc.nextLine();
+
+        if (phone.matches("^[0-9]{10}$")) {
+            break;
+        } else {
+            System.out.println("Invalid Phone Number! Enter exactly 10 digits.");
+        }
+    }
+
+    Passenger p = new Passenger(passengerId, name, phone);
+
+    passengers.add(p);
+    currentPassenger = p;
+
+    System.out.println("Registration Successful!");
+    System.out.println("Your Passenger ID: " + passengerId);
+
+    passengerId++;
+}
+
+
+    // VIEW PASSENGERS
+    public void viewPassengers() {
+
+        if (passengers.isEmpty()) {
+            System.out.println("No Passengers Found");
+            return;
+        }
+
+        for (Passenger p : passengers) {
+            p.display();
+            System.out.println();
+        }
+    }
+
+    // UPDATE PASSENGER DETAILS
+    public void updatePassenger() {
+
+        if (currentPassenger == null) {
+            System.out.println("Please Register First!");
+            return;
+        }
+
+        System.out.print("Enter New Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter New Phone: ");
+        String phone = sc.nextLine();
+
+        currentPassenger.setName(name);
+        currentPassenger.setPhone(phone);
+
+        System.out.println("Passenger Details Updated!");
+    }
+
+    // ADD TRAVEL
+    public void addTravel() {
+
+        System.out.print("Enter Source: ");
+        String source = sc.nextLine();
+
+        System.out.print("Enter Destination: ");
+        String destination = sc.nextLine();
+
+        System.out.print("Enter Date: ");
+        String date = sc.nextLine();
+
+        System.out.print("Enter Fare: ");
+        double fare = sc.nextDouble();
+        sc.nextLine();
+
+        if (fare <= 0) {
+            System.out.println("Enter a Valid Fare!");
+            return;
+        }
+
+        Travel t = new Travel(travelId, source, destination, date, fare);
+
+        travels.add(t);
+
+        System.out.println("Travel Added Successfully!");
+        System.out.println("Travel ID: " + travelId);
+
+        travelId++;
+    }
+
+    // VIEW TRAVELS
+    public void viewTravels() {
+
+        if (travels.isEmpty()) {
+            System.out.println("No Travels Available");
+            return;
+        }
+
+        for (Travel t : travels) {
+            t.display();
+            System.out.println();
+        }
+    }
+
+    // UPDATE TRAVEL
+    public void updateTravel() {
+
+        if (travels.isEmpty()) {
+            System.out.println("No Travels Available");
+            return;
+        }
+
+        viewTravels();
+
+        System.out.print("Enter Travel ID to Update: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (Travel t : travels) {
+
+            if (t.getId() == id) {
+
+                System.out.print("Enter New Source: ");
+                String source = sc.nextLine();
+
+                System.out.print("Enter New Destination: ");
+                String destination = sc.nextLine();
+
+                System.out.print("Enter New Date: ");
+                String date = sc.nextLine();
+
+                System.out.print("Enter New Fare: ");
+                double fare = sc.nextDouble();
+                sc.nextLine();
+
+                if (fare <= 0) {
+                    System.out.println("Invalid Fare!");
+                    return;
+                }
+
+                t.setSource(source);
+                t.setDestination(destination);
+                t.setDate(date);
+                t.setFare(fare);
+
+                System.out.println("Travel Updated Successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Travel Not Found");
+    }
+
+    // DELETE TRAVEL
+    public void deleteTravel() {
+
+        if (travels.isEmpty()) {
+            System.out.println("No Travels Available");
+            return;
+        }
+
+        viewTravels();
+
+        System.out.print("Enter Travel ID to Delete: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (int i = 0; i < travels.size(); i++) {
+
+            if (travels.get(i).getId() == id) {
+
+                boolean booked = false;
+
+                for (Booking b : bookings) {
+
+                    if (b.getTravel().getId() == id
+                            && b.getStatus().equals("CONFIRMED")) {
+                        booked = true;
+                        break;
+                    }
+                }
+
+                if (booked) {
+                    System.out.println("This Travel Has Active Bookings!");
+                    return;
+                }
+
+                travels.remove(i);
+
+                System.out.println("Travel Deleted Successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Travel Not Found");
+    }
+
+    // CREATE BOOKING
+    public void createBooking() {
+
+        if (currentPassenger == null) {
+            System.out.println("Please Register First!");
+            return;
+        }
+
+        if (travels.isEmpty()) {
+            System.out.println("No Travels Available");
+            return;
+        }
+
+        viewTravels();
+
+        System.out.print("Enter Travel ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (Travel t : travels) {
+
+            if (t.getId() == id) {
+
+                Booking b = new Booking(
+                        bookingId, currentPassenger, t);
+
+                bookings.add(b);
+
+                System.out.println("Booking Successful!");
+                System.out.println("Booking ID: " + bookingId);
+                System.out.println("Passenger: " + currentPassenger.getId());
+
+                // AUTOMATIC FARE
+                System.out.println("Payment Amount: Rs." + t.getFare());
+
+                bookingId++;
+                return;
+            }
+        }
+
+        System.out.println("Invalid Travel ID");
+    }
+
+    // VIEW ALL BOOKINGS - ADMIN
+    public void viewAllBookings() {
+
+        if (bookings.isEmpty()) {
+            System.out.println("No Bookings Found");
+            return;
+        }
+
+        for (Booking b : bookings) {
+            b.display();
+            System.out.println();
+        }
+    }
+
+    // VIEW MY BOOKINGS - USER
+    public void viewMyBookings() {
+
+        if (currentPassenger == null) {
+            System.out.println("Please Register First!");
+            return;
+        }
+
+        boolean found = false;
+
+        for (Booking b : bookings) {
+
+            if (b.getPassenger().getId() == currentPassenger.getId()) {
+
+                b.display();
+                System.out.println();
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("You Have No Bookings");
+        }
+    }
+
+    // CANCEL BOOKING
+    public void cancelBooking() {
+
+        if (currentPassenger == null) {
+            System.out.println("Please Register First!");
+            return;
+        }
+
+        boolean found = false;
+
+        for (Booking b : bookings) {
+
+            if (b.getPassenger().getId() == currentPassenger.getId()
+                    && b.getStatus().equals("CONFIRMED")) {
+
+                b.display();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No Active Bookings Found");
+            return;
+        }
+
+        System.out.print("Enter Booking ID to Cancel: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (Booking b : bookings) {
+
+            if (b.getBookingId() == id
+                    && b.getPassenger().getId() == currentPassenger.getId()
+                    && b.getStatus().equals("CONFIRMED")) {
+
+                b.setStatus("CANCELLED");
+
+                System.out.println("Booking Cancelled Successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Booking Not Found");
+    }
+}
+
+MAIN.JAVA(java file)
+____________________
+
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        try (Scanner sc = new Scanner(System.in)) {
+
+            BookingManager manager = new BookingManager(sc);
+
+            int role;
+
+            do {
+
+                System.out.println("\n===== TRIPSYNC =====");
+                System.out.println("1. Admin");
+                System.out.println("2. User");
+                System.out.println("3. Exit");
+
+                System.out.print("Select Role: ");
+                role = sc.nextInt();
+                sc.nextLine();
+
+                switch (role) {
+
+                    case 1 -> {
+
+                        int choice;
+
+                        do {
+
+                            System.out.println("\n===== ADMIN MENU =====");
+                            System.out.println("1. Add Travel");
+                            System.out.println("2. View Travels");
+                            System.out.println("3. Update Travel");
+                            System.out.println("4. Delete Travel");
+                            System.out.println("5. View Passengers");
+                            System.out.println("6. View All Bookings");
+                            System.out.println("7. Exit");
+
+                            System.out.print("Enter Choice: ");
+                            choice = sc.nextInt();
+                            sc.nextLine();
+
+                            switch (choice) {
+
+                                case 1 -> manager.addTravel();
+
+                                case 2 -> manager.viewTravels();
+
+                                case 3 -> manager.updateTravel();
+
+                                case 4 -> manager.deleteTravel();
+
+                                case 5 -> manager.viewPassengers();
+
+                                case 6 -> manager.viewAllBookings();
+
+                                case 7 -> System.out.println("Admin Logged Out");
+
+                                default -> System.out.println("Invalid Choice");
+                            }
+
+                        } while (choice != 7);
+                    }
+
+                    case 2 -> {
+
+                        int choice;
+
+                        do {
+
+                            System.out.println("\n===== USER MENU =====");
+                            System.out.println("1. Register Passenger");
+                            System.out.println("2. View Travels");
+                            System.out.println("3. Create Booking");
+                            System.out.println("4. View My Bookings");
+                            System.out.println("5. Update My Details");
+                            System.out.println("6. Cancel Booking");
+                            System.out.println("7. Exit");
+
+                            System.out.print("Enter Choice: ");
+                            choice = sc.nextInt();
+                            sc.nextLine();
+
+                            switch (choice) {
+
+                                case 1 -> manager.registerPassenger();
+
+                                case 2 -> manager.viewTravels();
+
+                                case 3 -> manager.createBooking();
+
+                                case 4 -> manager.viewMyBookings();
+
+                                case 5 -> manager.updatePassenger();
+
+                                case 6 -> manager.cancelBooking();
+
+                                case 7 -> System.out.println("User Logged Out");
+
+                                default -> System.out.println("Invalid Choice");
+                            }
+
+                        } while (choice != 7);
+                    }
+
+                    case 3 -> System.out.println("Thank You for Using TripSync!");
+
+                    default -> System.out.println("Invalid Role");
+                }
+
+            } while (role != 3);
+        }
+    }
+}
+
+
+PASSENGER.JAVA(java file)
+___________________________
+
+
+public class Passenger {
+
+    private int id;
+    private String name;
+    private String phone;
+
+    public Passenger(int id, String name, String phone) {
+        this.id = id;
+        this.name = name;
+        this.phone = phone;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void display() {
+        System.out.println("Passenger ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Phone: " + phone);
+    }
+}
+
+TRAVEL.JAVA(java file)
+______________________
+
+public class Travel {
+
+    private int id;
+    private String source;
+    private String destination;
+    private String date;
+    private double fare;
+
+    public Travel(int id, String source, String destination,
+                  String date, double fare) {
+
+        this.id = id;
+        this.source = source;
+        this.destination = destination;
+        this.date = date;
+        this.fare = fare;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public double getFare() {
+        return fare;
+    }
+
+    public void setSource(String source) {
+        this.source = source;
+    }
+
+    public void setDestination(String destination) {
+        this.destination = destination;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public void setFare(double fare) {
+        this.fare = fare;
+    }
+
+    public void display() {
+        System.out.println("Travel ID: " + id);
+        System.out.println("Source: " + source);
+        System.out.println("Destination: " + destination);
+        System.out.println("Date: " + date);
+        System.out.println("Fare: Rs." + fare);
+    }
+}
+
