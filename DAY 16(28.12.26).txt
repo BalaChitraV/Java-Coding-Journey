@@ -1,0 +1,468 @@
+                                  DATA STRUCTURE ALGORITHMS(DSA)
+                                 ********************************
+
+
+DAY 16(28.12.26)
+################
+
+ex: O(1)-CONSTANT TIME
+-----------------------
+
+class Main
+    {
+        static void meth(int[] nums)
+        {
+    System.out.println(nums[3]);
+}
+public static void main(String args[])
+    {
+    int[] nums={10,20,30,40,50,60,70};
+    meth(nums);
+}
+    }
+
+ output:
+
+40
+____________________________________________________________________________________________________
+
+ex:O(n)LINEAR TIME
+------------------
+
+
+class Main
+    {
+        static void meth(int[] nums)
+        {
+            for(int i=0;i< nums.length;i++)
+    System.out.print(nums[i]);
+}
+public static void main(String args[])
+    {
+    int[] nums={10,20,30,40,50,60,70};
+    meth(nums);
+}
+    }
+
+output:
+
+10203040506070
+
+____________________________________________________________________________________________________
+
+ex: O(log n) LOGARITHIMIC TIME
+---------------------------------
+
+class Main
+    {
+        static void meth(int num)
+        {
+           int cnt=0;
+            while(num > 1)
+                {
+                    num=num/2;
+                    cnt++;
+                    System.out.println("Step"+cnt+"->num="+num);
+                }
+                }
+
+public static void main(String args[])
+    {
+    meth(16);
+}
+    }
+
+
+output:
+
+Step1->num=8
+Step2->num=4
+Step3->num=2
+Step4->num=1
+
+______________________________________________________________________________________________
+
+ex: O(n log n) LOG-LINEAR TIME
+-----------------------------
+
+class Main
+    {
+        static void meth(int num)
+        {
+        for(int i=1;i<=num;i++)
+            {
+                int n=i;
+                int cnt=0;
+            while(n >= 1)
+                {
+                    n=n/2;
+                    cnt++;
+                    System.out.println("i="+i +"|Step"+cnt+"->n="+n);
+                }
+                }
+        }
+
+public static void main(String args[])
+    {
+    meth(16);
+}
+    }
+
+output:
+
+i=1|Step1->n=0
+i=2|Step1->n=1
+i=2|Step2->n=0
+i=3|Step1->n=1
+i=3|Step2->n=0
+i=4|Step1->n=2
+i=4|Step2->n=1
+i=4|Step3->n=0
+i=5|Step1->n=2
+i=5|Step2->n=1
+i=5|Step3->n=0
+i=6|Step1->n=3
+i=6|Step2->n=1
+i=6|Step3->n=0
+i=7|Step1->n=3
+i=7|Step2->n=1
+i=7|Step3->n=0
+i=8|Step1->n=4
+i=8|Step2->n=2
+i=8|Step3->n=1
+i=8|Step4->n=0
+i=9|Step1->n=4
+i=9|Step2->n=2
+i=9|Step3->n=1
+i=9|Step4->n=0
+i=10|Step1->n=5
+i=10|Step2->n=2
+i=10|Step3->n=1
+i=10|Step4->n=0
+i=11|Step1->n=5
+i=11|Step2->n=2
+i=11|Step3->n=1
+i=11|Step4->n=0
+i=12|Step1->n=6
+i=12|Step2->n=3
+i=12|Step3->n=1
+i=12|Step4->n=0
+i=13|Step1->n=6
+i=13|Step2->n=3
+i=13|Step3->n=1
+i=13|Step4->n=0
+i=14|Step1->n=7
+i=14|Step2->n=3
+i=14|Step3->n=1
+i=14|Step4->n=0
+i=15|Step1->n=7
+i=15|Step2->n=3
+i=15|Step3->n=1
+i=15|Step4->n=0
+i=16|Step1->n=8
+i=16|Step2->n=4
+i=16|Step3->n=2
+i=16|Step4->n=1
+i=16|Step5->n=0
+_________________________________________________________________________________________________
+
+ex:O(n^2) QUADRATIC TIME
+------------------------
+
+class Main
+    {
+        static void meth(int[] nums)
+        {
+        for(int i:nums)
+            {
+              for(int j:nums)
+                  {
+                    System.out.print("i="+i + " | j="+j);
+                }
+                System.out.println();
+                }
+        }
+
+public static void main(String args[])
+    {
+        int nums[]={1,2,3,4,5};
+    meth(nums);
+}
+    }
+
+
+output: 
+
+
+i=1 | j=1i=1 | j=2i=1 | j=3i=1 | j=4i=1 | j=5
+i=2 | j=1i=2 | j=2i=2 | j=3i=2 | j=4i=2 | j=5
+i=3 | j=1i=3 | j=2i=3 | j=3i=3 | j=4i=3 | j=5
+i=4 | j=1i=4 | j=2i=4 | j=3i=4 | j=4i=4 | j=5
+i=5 | j=1i=5 | j=2i=5 | j=3i=5 | j=4i=5 | j=5
+
+______________________________________________________________________________________________
+
+ex: O(2^n) EXPONENTIAL TIME
+--------------------------
+
+
+class Main
+    {
+        static int meth(int n)
+        {
+        if(n<=1) return n;
+            return meth(n-1)+meth(n-2);
+        }
+public static void main(String args[])
+    {
+    System.out.println(meth(5));
+}
+    }
+
+// We will explore in dynamic programming algorithm.
+
+output:
+
+5
+___________________________________________________________________________________________
+84.leetcode-136(single number)
+---------------------------------
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        int res=0;
+        for(int num:nums)
+        {
+            res=res^num;
+        }
+        return res;
+    }
+}
+__________________________________________________________________________________________________
+
+85.leetcode-137(single number II)
+----------------------------------
+
+class Solution {
+    public int singleNumber(int[] nums) {
+      int o=0,t=0;
+      for(int n:nums)
+      {
+        o=(o^n)&~t;
+        t=(t^n)&~o;
+      }  
+      return o;
+    }
+}
+_____________________________________________________________________________________________
+
+86.leetcode-260(single number III)
+-----------------------------------
+
+class Solution {
+    public int[] singleNumber(int[] nums) {
+        int res=0;
+        for(int n:nums)
+        {
+            res=res^n;
+        }
+        int bit=res &-res;
+        int a=0,b=0;
+        for(int n:nums)
+        {
+            if((n&bit)==0)
+               a^=n;
+            else
+               b^=n;
+        }
+        return new int[]{a,b};
+    }
+}
+______________________________________________________________________________________________
+
+86.leetcode-191(number of 1 bits)
+----------------------------------
+ # the number of set bits in its binary representation (also known as the Hamming weight).#
+----------------------------------------------------------------------------------------------
+
+
+class Solution {
+    public int hammingWeight(int n) {
+      int cnt=0;
+     while (n!=0)
+     { 
+       n= n&(n-1);
+       cnt++;
+     }
+     return cnt;
+    }
+}
+
+_______________________________________________________________________________________________
+
+88.leetcode-338(counting bits) 
+------------------------------  
+class Solution {
+    public int[] countBits(int n) {
+int a[]=new int[n+1];
+for(int i = 0 ;i<=n;i++){
+int x=i;
+int c = 0;
+while (x > 0)
+{
+x &= (x - 1) ;
+c++;
+}
+a[i]=c;
+    }
+return a;
+} 
+    }
+_____________________________________________________________________________________________
+
+89.leeetcode-201(bitwise and of numbers range)
+----------------------------------------------
+
+Example 1:
+Input: left = 5, right = 7
+Output: 4
+
+Number     Binary
+5           0101
+6           0110
+7           0111
+----------------
+0101 & Step 1
+0110
+------
+0100 & - Step 2
+0111
+-------
+0100-4
+_________________
+
+class Solution {
+    public int rangeBitwiseAnd(int left, int right) {
+        int shift=0;
+        while(left!=right)
+        {
+            left=left>>1;
+            right=right>>1;
+            shift++;
+        }
+        return left<<shift;
+    }
+}
+____________________________________________________________________________________________________
+
+ex: shift operator (>>-right shift,<<-left shift)
+--------------------------------------------------
+
+class Main {
+    public static void main(String[] args) {
+        byte a=64;
+        byte b;
+        int i;
+        System.out.println("original value:"+a);
+        i=a>>2;
+        b=(byte)(i>>2);
+        System.out.println("i:"+i);
+        System.out.println("b:"+b);
+        i=a<<2;
+        System.out.println("i:"+i);
+    }
+}
+
+// 2 4 8 16 32 64 128 256 512 1028
+//  >>,<<-SHIFT OPERATOR.
+
+
+output:
+
+original value:64
+i:16
+b:4
+i:256
+
+_______________________________________________________________________________________________________
+
+ex: range bitwise and(shift operators)
+----------------------------------------
+class Solution {
+    public int rangeBitwiseAnd(int left, int right) {
+        int shift=0;
+        while(left!=right)
+        {
+            left=left>>1;
+            right=right>>1;
+            shift++;
+            //System.out.println("in While : \n Left : " + left + ", right : " + right + ", shift : " + shift);
+            
+        }
+        //System.out.println("After While : \n Left : " + left + ", right : " + right + ", shift : " + shift);
+       return left<<shift;
+    }
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    Solution s=new Solution();
+		System.out.println(s.rangeBitwiseAnd(5,7));
+	}
+}
+
+output:
+
+4
+__________________________________________________________________________________________________ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
