@@ -1,0 +1,276 @@
+DAY 17(29.12.26)
+################
+
+ex:two pointers
+------------------
+
+
+class Main
+{
+public static void main(String args[])
+{
+int arr[]={1,2,3,4,5,6};
+int left=0,right=arr.length-1;
+for(int i = 0; i<arr.length;i++)
+{
+if(left!=right)
+{
+    System.out.println("left: "+left+",right:"+right);
+arr[left]=arr[left]+arr[right];
+arr[right]=arr[left]-arr[right];
+arr[left]=arr[left]-arr[right];
+left++;
+right--;
+}
+}
+for(int i:arr)
+System.out.print(i+" ");
+}
+}
+
+output:
+
+left: 0,right:5
+left: 1,right:4
+left: 2,right:3
+left: 3,right:2
+left: 4,right:1
+left: 5,right:0
+1 2 3 4 5 6 
+___________________________________________________________________________________________
+
+ex: two pointer
+---------------
+
+class Main
+{
+public static void main(String args[])
+{
+int arr[]={1,2,3,4,5,6};
+int left=0,right=arr.length-1;
+while (left < right)      // {>} ---> (o/p- 1 2 3 4 5 6)
+{                            
+//System.out.println("Leftt: " + left + ", Right : "+right);
+arr[left]=arr[left]+arr[right]; // a=a+b;
+arr[right]=arr[left]-arr[right]; // b=a-b;
+arr[left]=arr[left]-arr[right]; // a=a-b;
+left++;
+right--;
+}
+for(int i:arr)
+System.out.print(i+" ");
+}
+}
+
+output:
+
+6 5 4 3 2 1 
+
+______________________________________________________________________________________________
+
+ex:
+----
+public class Main
+{
+	public static void main(String[] args) {
+		int arr[] ={1,2,3,4,5,6,7,8,9};
+		int mid = arr.length /2;
+		int left=0, right = mid-1;
+		int l = mid+1 , r=arr.length-1;
+		while(left<right ){
+		    arr[left]=arr[left]+arr[right];
+		    arr[right]= arr[left]- arr[right];
+		    arr[left]= arr[left]-arr[right];
+		    
+		    arr[l]=arr[l]+arr[r];
+		    arr[r]= arr[l]- arr[r];
+		    arr[l]= arr[l]-arr[r];
+		    l++;
+		    r--;
+		    left++;
+		    right--;
+		}
+		
+		
+		for(int i=0;i<arr.length; i++){
+		    System.out.print(arr[i]+" ");
+		}
+		
+	}
+}
+
+output:
+
+4 3 2 1 5 9 8 7 6 
+
+___________________________________________________________________________________________
+
+90.leetcode-977(Squares of a sorted array)
+---------------------------------------------
+
+class Solution {
+    public int[] sortedSquares(int[] nums) {
+        int res[]=new int [nums.length];
+        int l=0,r=nums.length-1,k=nums.length-1;
+        while(l<=r)
+        {
+            res[l]=nums[l]*nums[l];
+            res[r]=nums[r]*nums[r];
+            l++;
+            r--;
+        }
+        Arrays.sort(res);
+        return res;
+    }
+}
+
+____________________________________________________________________________________________
+
+91.leecode-167(two sum II-input array is sorted)
+--------------------------------------------------
+
+
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+                int left = 0,right = numbers.length - 1,sum=0;   
+
+        while (left < right)
+         {
+             sum = numbers[left] + numbers[right];
+
+            if (sum == target) 
+            {
+                return new int[]{left + 1, right + 1};
+            } 
+            else if (sum < target)  left++;   
+            else right--; 
+            
+        }
+
+        return new int[]{-1,-1};
+    }
+    }
+______________________________________________________________________________________________________
+
+92.leetcode-283(move zeros)
+----------------------------
+
+class Solution {
+    public void moveZeroes(int[] nums) {
+        for(int i=0,j=0;i<nums.length;i++)
+        {
+            if(nums[i]!=0)
+            {
+                int temp=nums[i];
+                nums[i]=nums[j];
+                nums[j]=temp;
+                j++;
+            }
+        }
+    }
+} 
+______________________________________________________________________________________________________
+
+93.leetcode-42(trapping rain water)
+-----------------------------------
+
+
+class Solution {
+    public int trap(int[] height) {
+       int left=0,right=height.length-1,leftMax=0,rightMax=0,totalWater=0;
+       while(left<right)
+       {
+           if(height[left]<height[right])
+           {
+               if(height[left]>leftMax)
+               {
+                   leftMax=height[left];
+               }
+               else
+               {
+                   totalWater+=leftMax-height[left];
+               }
+               left++;
+           }
+           else
+           {
+               if(height[right]>rightMax)
+               {
+                   rightMax=height[right];
+               }
+               else
+               {
+                  totalWater+=rightMax-height[right]; 
+               }
+               right--;
+           }
+       }
+       return totalWater;
+    }
+}
+  
+_________________________________________________________________________________________________
+
+94.leetcode-11(container with most water)
+---------------------------------------------
+
+class Solution {
+    public int maxArea(int[] height) {
+      int left=0,right=height.length-1,maxarea=0;
+       int width=0,minheight=0,area;
+       while(left<right)
+       {
+        width=right-left;
+        minheight=Math.min(height[left],height[right]);
+        area=width*minheight;
+        if(area>maxarea) maxarea=area;
+        if(height[left]<height[right])  left++;
+        else  right--;
+       } 
+       return maxarea;
+    }
+}
+
+________________________________________________________________________________________________
+
+ex: linear search
+---------------------
+
+
+public class Main {
+public static void main(String[] args) {
+int arr[] = {1,2,3,4,5,6,7,8};
+int key=6,flag=0;
+for(int i = 0; i<arr.length;i++)
+{
+if(arr[i]==key)
+{
+    flag=1;
+break;
+}
+    else 
+    flag=0;
+    }
+    if(flag==1)  System.out.println("Element found");
+    else  System.out.println("Element not found");
+}
+}
+
+output:
+
+element found
+_______________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+
